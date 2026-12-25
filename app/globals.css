@@ -1,0 +1,213 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-paper: var(--brand-paper);
+  --color-brand-red: var(--brand-red);
+  --color-brand-red-hot: var(--brand-red-hot);
+  --color-brand-red-deep: var(--brand-red-deep);
+  --color-brand-grey: var(--brand-grey);
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  color-scheme: light;
+
+  /* Motion easing curves */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+
+  /* Heph Ads Media brand palette */
+  --brand-ink: #0a0a0a;
+  --brand-paper: #ffffff;
+  --brand-red: #e10600;
+  --brand-red-hot: #ff1a1a;
+  --brand-red-deep: #8b0000;
+  --brand-grey: #d9d9d9;
+
+  --background: var(--brand-paper);
+  --foreground: var(--brand-ink);
+  --card: var(--brand-paper);
+  --card-foreground: var(--brand-ink);
+  --popover: var(--brand-paper);
+  --popover-foreground: var(--brand-ink);
+  --primary: var(--brand-red);
+  --primary-foreground: var(--brand-paper);
+  --secondary: var(--brand-ink);
+  --secondary-foreground: var(--brand-paper);
+  --muted: color-mix(in oklab, var(--brand-grey) 45%, var(--brand-paper));
+  --muted-foreground: color-mix(in oklab, var(--brand-ink) 68%, var(--brand-paper));
+  --accent: var(--brand-ink);
+  --accent-foreground: var(--brand-paper);
+  --destructive: var(--brand-red-deep);
+  --border: color-mix(in oklab, var(--brand-ink) 14%, var(--brand-paper));
+  --input: color-mix(in oklab, var(--brand-ink) 18%, var(--brand-paper));
+  --ring: var(--brand-red);
+  --radius: 0rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  ::selection {
+    background-color: var(--brand-red);
+    color: var(--brand-paper);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer utilities {
+  /* The hexagon of the Heph Ads Media mark, used as the image frame and bullet. */
+  .hexagon {
+    clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.marquee-track {
+  animation: marquee 44s linear infinite;
+}
+
+.clients-marquee {
+  animation: marquee 72s linear infinite;
+}
+
+.clients-marquee:hover {
+  animation-play-state: paused;
+}
+
+.marquee-fade {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+}
+
+.reveal {
+  animation: rise 0.8s var(--ease-out-expo) both;
+}
+
+.reveal-delay-1 {
+  animation-delay: 85ms;
+}
+
+.reveal-delay-2 {
+  animation-delay: 170ms;
+}
+
+.reveal-delay-3 {
+  animation-delay: 255ms;
+}
+
+/* Smooth scroll-triggered section entrance */
+main > section[data-scroll-reveal='pending'] {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+main > section[data-scroll-reveal='visible'] {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.75s var(--ease-out-expo),
+    transform 0.75s var(--ease-out-expo);
+}
+
+/* Tactile button & interactive easing */
+a[href*='wa.me'],
+button {
+  transition-timing-function: var(--ease-out-quart);
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.fade-in {
+  animation: fade 0.45s var(--ease-out-expo) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .clients-marquee,
+  .reveal,
+  .fade-in {
+    animation: none;
+  }
+
+  main > section[data-scroll-reveal='pending'],
+  main > section[data-scroll-reveal='visible'] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
